@@ -145,7 +145,15 @@ _terminal9_ssh_prepare_module() {
     fi
     install -DTm600 -- "$root/test-server.py" "$plugin_dir/ssh-test-server.py" || return 1
     install -DTm600 -- "$root/sessions/localdemo" "$plugin_dir/ssh-localdemo" || return 1
-    local sess_dir="${XDG_CONFIG_HOME:-$HOME/.config}/terminal9/plugin-data/ssh-terminal/sessions"
+    # Older debs left plugin-data/ssh-terminal root-owned (install -d only
+    # sets -o on named dirs). A root-owned data dir makes the native plugin's
+    # get_plugin_data_dir fail -> empty session list. Repair when we can.
+    local data_dir="${XDG_CONFIG_HOME:-$HOME/.config}/terminal9/plugin-data/ssh-terminal"
+    if [[ -d $data_dir && ! -O $data_dir ]]; then
+        /usr/bin/sudo -n chown -R -- "$USER" "$data_dir" 2>/dev/null ||
+            printf 'SSH Terminal: %s is not owned by you; run: sudo chown -R %s %s\n'                 "$data_dir" "$USER" "$data_dir" >&2
+    fi
+    local sess_dir="$data_dir/sessions"
     mkdir -p -- "$sess_dir" || return 1
     # Upgrade only the exact example shipped with the previous release.
     if [[ -f $sess_dir/localdemo && ! -L $sess_dir/localdemo ]] &&
