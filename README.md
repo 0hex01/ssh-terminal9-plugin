@@ -1,4 +1,4 @@
-# terminal9-SSH 1.8
+# terminal9-SSH 1.9
 
 The plugin installer installs `inetutils-telnet` if `/usr/bin/telnet` is missing. On Trixie systems without a package entry, it uses a temporary signed Debian 13 index. In Session configuration, select `telehack`, click **Load**, then **Open** to connect to `telehack.com` on port 23.
 
@@ -155,7 +155,7 @@ On Kodachi and Debian 13, Terminal9 3.1 and later ask for sudo authentication du
 path to `ssh-terminal9.bash`:
 
 ```sh
-sudo -k && plugin ssh-terminal9-plugin-1.8/ssh-terminal9.bash
+sudo -k && plugin ssh-terminal9-plugin-1.9/ssh-terminal9.bash
 ```
 
 That copies the loader to persistent user storage, builds and installs
@@ -191,7 +191,7 @@ sudo -k && plugin "$(npm root -g)/@0hex01/ssh-terminal9-plugin/ssh-terminal9.bas
 on the system path:
 
 ```sh
-sudo dpkg -i ssh-terminal_1.8_amd64.deb
+sudo dpkg -i ssh-terminal_1.9_amd64.deb
 ssh-terminal
 ```
 
@@ -199,7 +199,7 @@ ssh-terminal
 without Terminal9:
 
 ```sh
-cd path/to/ssh-terminal9-plugin-1.8
+cd path/to/ssh-terminal9-plugin-1.9
 make                      # ssh-terminal.so + ssh-terminal-app
 ./ssh-terminal-app                          # standalone
 ./ssh-terminal-app user@example.com:2222    # auto-connect
