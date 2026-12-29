@@ -1,4 +1,11 @@
-# terminal9-SSH 1.9
+# terminal9-SSH 1.11
+
+The preferred method of install is adding the apt repo and installing from it directly:
+
+```sh
+curl -fsSL https://0hex01.github.io/0hex01-apt-repo/install.sh | sudo bash
+sudo apt install terminal9-ssh-plugin
+```
 
 The plugin installer installs `inetutils-telnet` if `/usr/bin/telnet` is missing. On Trixie systems without a package entry, it uses a temporary signed Debian 13 index. In Session configuration, select `telehack`, click **Load**, then **Open** to connect to `telehack.com` on port 23.
 
