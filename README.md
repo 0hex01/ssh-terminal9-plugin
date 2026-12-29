@@ -6,6 +6,7 @@ The preferred method of install is adding the apt repo and installing from it di
 # Adds the 0hex01 repo: signing key, stable + unstable sources, apt update.
 curl -fsSL https://0hex01.github.io/0hex01-apt-repo/install.sh | sudo bash
 sudo apt install terminal9-ssh-plugin
+apt search 0hex01   # find terminal9 and the plugin packages
 ```
 
 The plugin installer installs `inetutils-telnet` if `/usr/bin/telnet` is missing. On Trixie systems without a package entry, it uses a temporary signed Debian 13 index. In Session configuration, select `telehack`, click **Load**, then **Open** to connect to `telehack.com` on port 23.
