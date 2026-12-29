@@ -2,8 +2,8 @@
 # terminal9-SSH: PuTTY-style SSH terminal plugin for Terminal9.
 [[ ${BASH_VERSION-} ]] || return 0
 
-# Kodachi permits some passwordless sudo commands. Check the same operation
-# without a ticket, then require fresh validation on every launch.
+# Sudo authentication gates the plugin commands;
+# a cached ticket (9passwordx) counts as valid.
 _terminal9_ssh_authenticate() {
     # Inside a 9sandbox pane sudo cannot run (no_new_privs) and there is no
     # privilege to gate; skip the load-time password check. Installs still
@@ -11,15 +11,14 @@ _terminal9_ssh_authenticate() {
     if [[ ${TERMINAL9_SANDBOX-} == 1 && ${1-} != install ]]; then
         return 0
     fi
-    if (( EUID == 0 )) || /usr/bin/sudo -n -k -- /usr/bin/id -u >/dev/null 2>&1; then
+    if (( EUID == 0 )); then
         printf 'ssh requires a desktop user with password-protected sudo.\n' >&2
         return 1
     fi
-    # Terminal9 validates sudo after confirmation. Only installs may reuse it.
-    if [[ ${1-} == install ]] && /usr/bin/sudo -n -- /usr/bin/id -u >/dev/null 2>&1; then
-        return 0
-    fi
-    /usr/bin/sudo -k -- /usr/bin/id -u >/dev/null
+    
+    # Cached credentials (9passwordx / sudo timestamp) satisfy this silently;
+    # otherwise sudo prompts on this terminal.
+    /usr/bin/sudo -p 'Terminal9: run ssh (sudo password): ' -- /usr/bin/id -u >/dev/null
 }
 
 _terminal9_ssh_plugin_source=${BASH_SOURCE[0]}
