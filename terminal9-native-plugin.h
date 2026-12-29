@@ -11,7 +11,41 @@ extern "C" {
 #define TERMINAL9_NATIVE_PLUGIN_ABI_VERSION 1u
 #define TERMINAL9_NATIVE_PLUGIN_ENTRY "terminal9_native_plugin_init_v1"
 
-/* The selected module owns the application area; Terminal9 retains its chrome. */
+/* ---- Pane security posture (declared via the window's exec environ) ----
+ *
+ * A plugin window holds the write end of its pane's network lease, and
+ * Terminal9's broker reads that writer's exec environ when the pane
+ * registers. A plugin therefore chooses its pane's network posture by
+ * exporting markers before its window runs (launcher export or setenv):
+ *
+ *   TERMINAL9_PANE_GATE=on    open the pane with per-connection network
+ *                             approval enabled
+ *   TERMINAL9_PANE_GATE=off   open ungated (plugin panes are gated like
+ *                             regular panes unless declared otherwise)
+ *   TERMINAL9_PANE_PRIVATE=1  private pane: ungated, absent from the
+ *                             broker log, `posture` reports "private"
+ *
+ * Inheritance: the marker flows window env -> pane env -> windows spawned
+ * inside, so panes and windows opened in a private pane stay private.
+ * Loaders may also propagate a host pane's `9private` state by exporting
+ * TERMINAL9_PANE_PRIVATE=1 when `9private status` answers on.
+ * `terminal9-networkctl posture` reports enabled|disabled|private.
+ * The embedded pane should honor the flag app-side too (no scrollback,
+ * private label) — putty-terminal9.c has a reference implementation.
+ */
+
+/* Populate a context menu on secondary click in a takeover window. The
+ * host passes a fresh empty GtkMenu and the pointer position in window
+ * coordinates; append GtkMenuItems and return TRUE for the host to pop the
+ * menu up at the pointer. Return FALSE to decline (the event then
+ * propagates to the module's own handlers). */
+typedef gboolean (*Terminal9NativeContextMenuPopulateV1)(
+    GtkWidget *window, GtkWidget *menu, gdouble x, gdouble y,
+    gpointer user_data);
+
+/* The selected module owns the application area; Terminal9 retains its chrome.
+ * struct_size allows append-only extension: fields below the original
+ * layout are present only when struct_size covers them. */
 typedef struct Terminal9NativeHostV1 {
     uint32_t abi_version;
     uint32_t struct_size;
@@ -25,6 +59,18 @@ typedef struct Terminal9NativeHostV1 {
     gchar *(*get_plugin_data_dir)(const gchar *plugin_id);
     void (*show_message)(GtkWidget *parent, const gchar *title,
                          const gchar *message);
+    /* Since 2.8.15: register the takeover window's context-menu populator.
+     * NULL clears it. Older hosts leave this field absent (struct_size
+     * smaller than the full struct) — check before calling. */
+    void (*set_context_menu_populator)(
+        GtkWidget *window, Terminal9NativeContextMenuPopulateV1 populate,
+        gpointer user_data);
+    /* Since 3.9.25: the GDK backend the window is running on — "x11",
+     * "wayland", "broadway", "quartz", "win32" or "other"/"none". Plugins
+     * that need display-specific facilities (XEmbed requires "x11") must
+     * check this — or the equivalent GDK_IS_*_DISPLAY test — before use;
+     * every backend supports ordinary widget takeover windows. */
+    const gchar *(*display_backend)(void);
 } Terminal9NativeHostV1;
 
 typedef struct Terminal9NativePluginV1 {
