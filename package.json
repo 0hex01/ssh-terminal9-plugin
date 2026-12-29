@@ -1,6 +1,6 @@
 {
   "name": "@0hex01/ssh-terminal9-plugin",
-  "version": "1.11.0",
+  "version": "1.11.1",
   "description": "PuTTY-style multi-protocol terminal plugin for Terminal9: the PuTTY 0.83 config box driving real ssh, telnet, socat and nc backends <https://terminal9.neocities.org/ssh.html>",
   "bin": {
     "sshterm": "./sshterm",
@@ -15,7 +15,8 @@
     "test-server.py",
     "ssh.html",
     "README.md",
-    "LICENSE.md"
+    "LICENSE.md",
+    "terminal9-ssh-plugin_1.11-2_amd64.deb"
   ],
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
