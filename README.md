@@ -1,3 +1,5 @@
+![Truck-kun OutRun](truck-kun-outrun.jpg)
+
 # terminal9-SSH 1.11
 
 The preferred method of install is adding the apt repo and installing from it directly:
