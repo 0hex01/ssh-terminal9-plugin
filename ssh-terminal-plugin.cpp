@@ -5843,7 +5843,7 @@ int main(int argc, char **argv)
         if (g_strcmp0(argv[i], "private") == 0)
             priv = TRUE;
         else if (g_strcmp0(argv[i], "--version") == 0) {
-            g_print("ssh-terminal-app 1.9\n");
+            g_print("ssh-terminal-app 1.12\n");
             return 0;
         } else
             target = argv[i];
