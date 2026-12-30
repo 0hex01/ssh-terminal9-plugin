@@ -38,8 +38,8 @@ _terminal9_ssh_resolve_root() {
     for candidate in \
         "${SSH_TERMINAL_PLUGIN_ROOT:-}" \
         "$_terminal9_ssh_plugin_dir" \
-        "$HOME/CascadeProjects/terminal9-kodachi/ssh-terminal9-plugin-1.11" \
-        "$HOME/CascadeProjects/ssh-terminal9-plugin-1.11"; do
+        "$HOME/CascadeProjects/terminal9-kodachi/ssh-terminal9-plugin-1.12" \
+        "$HOME/CascadeProjects/ssh-terminal9-plugin-1.12"; do
         [[ -n $candidate ]] || continue
         [[ $candidate -ef $installed ]] && continue
         if [[ -f $candidate/ssh-terminal-plugin.cpp &&
@@ -85,7 +85,7 @@ _terminal9_ssh_write_cleanup_manifest() {
     temporary=$(mktemp "$plugin_dir/.ssh-terminal-cleanup.XXXXXX") || return 1
     {
         printf 'terminal9-plugin-cleanup-v1\n'
-        printf '# version 1.11\n'
+        printf '# version 1.12\n'
         printf 'file ssh-terminal.so\n'
         printf 'file ssh-terminal-app\n'
         printf 'file ssh-test-server.py\n'
@@ -214,7 +214,7 @@ sshterm() {
     while (($#)); do
         case $1 in
             private|--private) private_mode=1 ;;
-            --version|-V) printf 'SSH Terminal 1.11\n' ;;
+            --version|-V) printf 'SSH Terminal 1.12\n' ;;
             -*) printf 'Usage: sshterm [private] [[user@]host[:port]]\n  e.g. sshterm                       # saved-session list\n       sshterm ops@prod.example.com   # straight to a host\n       sshterm private bob@10.0.0.5 # leave no session record\n' >&2
                 return 2 ;;
             *) target=$1 ;;
