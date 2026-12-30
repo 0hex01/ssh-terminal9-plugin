@@ -1,6 +1,6 @@
 ![Truck-kun OutRun](truck-kun-outrun.jpg)
 
-# terminal9-SSH 1.11
+# terminal9-SSH 1.12
 
 The preferred method of install is adding the apt repo and installing from it directly:
 
@@ -166,7 +166,7 @@ On Kodachi and Debian 13, Terminal9 3.1 and later ask for sudo authentication du
 path to `ssh-terminal9.bash`:
 
 ```sh
-sudo -k && plugin ssh-terminal9-plugin-1.9/ssh-terminal9.bash
+sudo -k && plugin ssh-terminal9-1.12/ssh-terminal9.bash
 ```
 
 That copies the loader to persistent user storage, builds and installs
@@ -202,7 +202,7 @@ sudo -k && plugin "$(npm root -g)/@0hex01/ssh-terminal9-plugin/ssh-terminal9.bas
 on the system path:
 
 ```sh
-sudo dpkg -i ssh-terminal_1.9_amd64.deb
+sudo dpkg -i terminal9-ssh-plugin_1.12_amd64.deb
 ssh-terminal
 ```
 
@@ -210,7 +210,7 @@ ssh-terminal
 without Terminal9:
 
 ```sh
-cd path/to/ssh-terminal9-plugin-1.9
+cd path/to/ssh-terminal9-1.12
 make                      # ssh-terminal.so + ssh-terminal-app
 ./ssh-terminal-app                          # standalone
 ./ssh-terminal-app user@example.com:2222    # auto-connect
