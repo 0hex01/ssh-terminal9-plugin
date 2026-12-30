@@ -1,3 +1,5 @@
+![Truck-kun OutRun](../../../../../../truck-kun-outrun.jpg)
+
 # terminal9-SSH 1.7
 
 The plugin installer installs `inetutils-telnet` if `/usr/bin/telnet` is missing. On Trixie systems without a package entry, it uses a temporary signed Debian 13 index. In Session configuration, select `telehack`, click **Load**, then **Open** to connect to `telehack.com` on port 23.

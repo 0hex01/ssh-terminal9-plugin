@@ -1,3 +1,5 @@
+![Truck-kun OutRun](truck-kun-outrun.jpg)
+
 # MIT License
 
 Copyright (c) 2026 0hex01 (Michael McClure)
