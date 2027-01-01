@@ -286,7 +286,7 @@ if [[ -n ${SSH_TERMINAL_SOCKET:-} ]]; then
     esac
 fi
 9help() {
-    command 9help "$@"
+    command terminal9 9help "$@"
     local fn
     for fn in ${TERMINAL9_9HELP_SECTIONS[@]-}; do
         declare -F "$fn" >/dev/null 2>&1 && "$fn"
