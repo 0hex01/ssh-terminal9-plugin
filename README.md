@@ -216,4 +216,8 @@ make                      # ssh-terminal.so + ssh-terminal-app
 ./ssh-terminal-app --version
 ```
 
-© Michael McClure
+```text
++-+-+-+-+-+-+-+-+ +-+-+-+-+-+© 
+|M|I|C|H|A|E|L| |M|c|C|L|U|R|E|
+ +-+-+-+-+-+-+-+-+ +-+-+-+-+-+
+```
