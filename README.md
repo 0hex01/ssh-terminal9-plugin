@@ -1,4 +1,4 @@
-![banner](https://cdn.jsdelivr.net/gh/0hex01/terminal9@main/.github/banner.svg)
+![banner](https://cdn.jsdelivr.net/gh/0hex01/terminal9@main/.github/banner.svg?v=2)
 
 # terminal9-SSH 1.11
 
@@ -226,4 +226,4 @@ make                      # ssh-terminal.so + ssh-terminal-app
 </pre>
 </div>
 
-![banner](https://cdn.jsdelivr.net/gh/0hex01/terminal9@main/.github/banner.svg)
+![banner](https://cdn.jsdelivr.net/gh/0hex01/terminal9@main/.github/banner.svg?v=2)
